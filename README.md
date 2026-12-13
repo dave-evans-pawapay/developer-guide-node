@@ -1,5 +1,34 @@
 ![Header](https://assets-global.website-files.com/62824591015aa314fd308df1/648b073fc8721d39bbdb5a8e_Group%20469-2-p-1600.png)
 ## Developer guide for using pawaPay API with Node
+
+### Running the maintained example
+
+Use Node.js 22 or newer and install the committed lockfile with `npm ci`.
+Copy `.env-demo` to `.env` and configure your sandbox credentials, then run:
+
+```sh
+npm test
+npm run typecheck
+npm audit
+npm start
+```
+
+`npm test` builds the app and checks payment request compatibility against a local
+mock API; it does not submit real payments. `npm start` watches the compiled app.
+For TypeScript development, run `npx tsc --watch` in another terminal.
+
+The maintained example uses `node:crypto.randomUUID`, Node's built-in watch mode,
+and `scripts/files.cjs` for cleanup and template copying. These replace `uuid`,
+`nodemon`, `rimraf`, and `copyfiles`, removing their vulnerable dependency chains.
+Express remains on version 4 and Axios on version 1. Commit lockfile changes and
+use `npm ci` to reproduce the reviewed dependency versions.
+
+The original tutorial below is historical: its package versions and installation
+snippets are not the maintained dependency list. Use the current `package.json`,
+lockfile, and source files when running this example; do not reinstall the old
+utilities from those snippets. This is a sandbox demonstration, not a hardened
+public payment service.
+
 pawaPay provides a mobile money platform for merchants to incorporate mobile money into their payment flows.  So firstly what is mobile money ?
 Mobile money is a platform provided by Mobile Network Operators (MNO) to their customers.  Each customer with a mobile phone is provided with a mobile wallet to hold money.  They can top these wallets using agents to transfer cash into their wallet; or withdraw cash using the same agents.  Recently MNOs have opened up interfaces to their mobile money platforms to enable platforms and merchants to integrate these wallets into their payment flows.
 Merchants and payment platforms need establish a commercial wallet (often called a paybill) with each MNO - this facilitates the movement of cash from the consumer wallet into the commercial wallet.  The Merchants and payment platforms must then integrate to each MNOs APIs and go through each of their onboarding and user acceptance tests.

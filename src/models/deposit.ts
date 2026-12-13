@@ -1,5 +1,5 @@
 import {Address, Payer} from './index'
-import { v4 as uuidv4 } from 'uuid';
+import { randomUUID } from 'node:crypto';
 const { DateTime } = require("luxon");
 export class Deposit {
     depositId: string;  // UUIDv4 36 character string
@@ -23,7 +23,7 @@ export class Deposit {
         ) {
         const address = new Address(msisdn);
         this.payer = new Payer('MSISDN', address);
-        this.depositId = uuidv4();
+        this.depositId = randomUUID();
         this.amount = amount;
         this.currency = currency;
         this.country = country ? country : null;
